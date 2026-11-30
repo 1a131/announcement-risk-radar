@@ -1,0 +1,6 @@
+__pycache__/
+.python-deps/
+data/cache/
+data/batch.json
+public/
+.env*
