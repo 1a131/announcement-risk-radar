@@ -1,0 +1,18 @@
+name: Verify public website and source
+on:
+  workflow_dispatch:
+  push:
+    branches: [deployment-check]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Verify anonymous website and CNINFO access
+        run: python scripts/check_deployment.py

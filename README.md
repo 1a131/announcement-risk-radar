@@ -1,6 +1,14 @@
-# 公告风险雷达：替代云端部署包
+# 公告风险雷达
 
-此目录已经生成网站源代码、893 条初始公告、1—10 分评分规则，以及 GitHub Actions 每日采集和 GitHub Pages 发布工作流。当前未上传、未连接 GitHub、未发布新地址。不会使用用户电脑执行每日采集。
+公开网站：https://1a131.github.io/announcement-risk-radar/
+
+2026 年 11 月起的 A 股公告风险追踪，1—10 分可解释评分。网站由 GitHub Pages 托管，GitHub Actions 每日北京时间 23:30 在云端采集和发布，无需用户电脑开机。代码、公告快照及评分方法均已公开。
+
+2026-11-30 首次云端日更已成功完成：公告 893 条，涉及 489 家公司，其中 871 条有评分证据、22 条待核实；成功采集时间为北京时间 22:14。该统计是本次运行的快照，后续以网站和 Actions 记录为准。
+
+首次完整运行：https://github.com/1a131/announcement-risk-radar/actions/runs/46436288594
+
+匿名访问及公告源验证：https://github.com/1a131/announcement-risk-radar/actions/runs/46436834290
 
 ## 运行方式
 
@@ -8,14 +16,15 @@
 
 工作流每日 UTC 15:30（北京时间 23:30）运行，支持手动触发。完整采集成功后将历史快照提交到仓库，再部署网站；任务报错时保留上一网站版本，错误在 Actions 中查看。云端调度可能延迟，不承诺精确到秒。公开仓库长期无活动可能被平台暂停定时任务，应在运维中检查。
 
-## 正式部署前仍需完成
+## 运维与复现
 
-1. 连接实际 GitHub 账号，并确认仓库及网站的访问范围。当前 Sites 网站仅本人可见；没有自动将其改为公开。
-2. 将本目录作为独立仓库上传，在仓库 Settings / Pages 中选择 GitHub Actions。
-3. 手动运行一次 Daily announcement radar；检查公告采集、历史提交和 Pages 部署均成功，实际打开部署地址。
-4. 检查下一次日程及网站的数据更新时间。
+1. 在 Actions 中选择 Daily announcement radar，可手动运行并查看评分测试、采集、历史保存和发布结果。
+2. `.github/workflows/daily-radar.yml` 配置每日 UTC 15:30（北京时间 23:30）。任务必须在默认分支保持启用。
+3. `data/seed.json` 保存完整历史，`scripts/update.py` 只合并成功查询的新批次；采集失败不会覆盖已发布快照。
+4. Verify public website and source 可手动检查网页、脚本、规则、公告 JSON、论文方法说明及巨潮入口；无需访问令牌即可读取公开网页。
+5. 本地运行评分与合并测试：`python -m unittest discover -s tests -p '*_test.py'`。依赖为 Python 3.13 与 pypdf 7.2.0。
 
-GitHub Pages 通常对外公开，即使源仓库私有；不能把私有仓库等同于私有网站。GitHub Free 的 Pages 面向公开仓库。若需仅本人访问，应改用具备身份认证的托管方案，并确认账号套餐和实际访问能力。
+用户已明确允许网站公开访问。公开页面只有读取能力，不提供写入接口；采集与发布由仓库工作流执行，不在网页中放置账号密钥。
 
 官方说明：
 - https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
