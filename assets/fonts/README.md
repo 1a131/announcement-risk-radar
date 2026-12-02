@@ -1,0 +1,1 @@
+Fonts derived from Noto Sans SC, Google Fonts, under the SIL Open Font License 1.1 (see OFL.txt). Static weights 400 and 600; glyph subset includes GB2312 Chinese, ASCII, punctuation, and guide text. Modified font family: Radar Sans SC. Source: https://github.com/google/fonts/tree/main/ofl/notosanssc

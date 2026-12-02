@@ -22,7 +22,7 @@
 2. `.github/workflows/daily-radar.yml` 配置每日 UTC 15:30（北京时间 23:30）。任务必须在默认分支保持启用。
 3. `data/seed.json` 保存完整历史，`scripts/update.py` 只合并成功查询的新批次；采集失败不会覆盖已发布快照。
 4. Verify public website and source 可手动检查网页、脚本、规则、公告 JSON、评分规则说明及巨潮入口；无需访问令牌即可读取公开网页。
-5. 本地运行评分与合并测试：`python -m unittest discover -s tests -p '*_test.py'`。依赖为 Python 3.13 与 pypdf 7.2.0。
+5. 本地运行评分与合并测试：`python -m unittest discover -s tests -p '*_test.py'`。依赖为 Python 3.13、pypdf 7.2.0 与 ReportLab 5.1.3。
 
 用户已明确允许网站公开访问。公开页面只有读取能力，不提供写入接口；采集与发布由仓库工作流执行，不在网页中放置账号密钥。
 
@@ -31,3 +31,7 @@
 - https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
 
 当前实现为规则评分及原文摘录式摘要，不依赖模型密钥。评分解释与适用边界见 [评分规则说明](docs/scoring.md)。采集入口仍是巨潮资讯，标题关键词可能漏报。
+
+## 评分规则 PDF
+
+网站默认下载 `scoring-rules.pdf`。`scripts/build_pdf.py` 从 `docs/scoring.md` 自动生成 PDF，每次构建同步更新；中文字体随 PDF 嵌入，字体来源和开源许可见 `assets/fonts/`。Markdown 作为维护源文件保留，网站不提供 Word 下载。

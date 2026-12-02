@@ -2,11 +2,14 @@
 import datetime as dt,json,urllib.request,urllib.parse
 BASE='https://1a131.github.io/announcement-risk-radar/'
 report={'website':BASE,'checks':[]}
-for path in ['', 'app.js', 'style.css', 'data/rules.json', 'data/events.json', 'methodology.md']:
+for path in ['', 'app.js', 'style.css', 'data/rules.json', 'data/events.json', 'scoring-rules.pdf']:
     try:
         request=urllib.request.Request(BASE+path,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
         with urllib.request.urlopen(request,timeout=25) as response:
             body=response.read();item={'path':path or '/','status':response.status,'bytes':len(body),'ok':response.status==200}
+            if path=='scoring-rules.pdf':
+                item.update({'contentType':response.headers.get('Content-Type'),'isPdf':body.startswith(b'%PDF-')})
+                item['ok']=item['ok'] and item['isPdf'] and 'application/pdf' in (item['contentType'] or '')
             if path=='data/events.json':
                 state=json.loads(body);item.update({'events':len(state['events']),'windowEnd':state['meta']['windowEnd'],'lastSuccessAt':state['meta'].get('lastSuccessAt'),'writerVerifiedAt':state['meta'].get('writerVerifiedAt')})
     except Exception as e:item={'path':path or '/','ok':False,'error':str(e)}
